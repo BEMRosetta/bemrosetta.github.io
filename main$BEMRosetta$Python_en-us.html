@@ -112,14 +112,6 @@ a.l2:active  { color:#BC0024; }
 <p class="F"><span class="D">.Mesh.Inertia.</span>Set(data)</p>
 <p class="G"> Sets the inertia matrix</p>
 <p class="G">&nbsp;</p>
-<p class="E"><span class="D">.Mesh.</span>LinearDamping</p>
-<p class="F"><span class="D">.Mesh.LinearDamping.</span>Set(data)</p>
-<p class="G"> Sets the linear damping matrix</p>
-<p class="G">&nbsp;</p>
-<p class="E"><span class="D">.Mesh.</span>MooringStiffness</p>
-<p class="F"><span class="D">.Mesh.MooringStiffness.</span>Set(data)</p>
-<p class="G"> Sets the mooring stiffness matrix</p>
-<p class="G">&nbsp;</p>
 <p class="E"><span class="D">.Mesh.</span>Reset()</p>
 <p class="H"> Reset the position of the mess to the initial condition</p>
 <p class="H">&nbsp;</p>
@@ -178,6 +170,10 @@ a.l2:active  { color:#BC0024; }
 <p class="F">[minx, maxx, miny, maxy, minz, maxz] = <span class="D">.Mesh.VolumeEnvelope.</span>Get()</p>
 <p class="G"> Returns the envelope around the mesh</p>
 <p class="G">&nbsp;</p>
+<p class="E"><span class="D">.Mesh.</span>PanelSize</p>
+<p class="F"><span class="D">.Mesh.PanelSize.</span>Get()</p>
+<p class="G"> Gets the average length of the panels side</p>
+<p class="G">&nbsp;</p>
 <p class="E"><span class="D">.Mesh.</span>Name</p>
 <p class="F"><span class="D">.Mesh.Name.</span>Set(name)</p>
 <p class="G"> Sets the name of the body</p>
@@ -185,6 +181,9 @@ a.l2:active  { color:#BC0024; }
 <p class="F"><span class="D">.Mesh.Name.</span>Get()</p>
 <p class="G"> Returns the name of the body</p>
 <p class="G">&nbsp;</p>
+<p class="E"><span class="D">.Mesh.</span>Rectangle(fromx, fromy, fromz, width, height, size)</p>
+<p class="H"> Generates an horizontal rectangular mesh from fromx, fromy, fromz, of width and height, and with panel size</p>
+<p class="H">&nbsp;</p>
 <p class="C"><span class="D">.</span>Bem</p>
 <p class="E"><span class="D">.Bem.</span>Clear()</p>
 <p class="H"> Clear loaded models</p>
@@ -321,6 +320,30 @@ a.l2:active  { color:#BC0024; }
 <p class="E"><span class="D">.Bem.</span>Mesh</p>
 <p class="F"><span class="D">.Bem.Mesh.</span>size()</p>
 <p class="G"> Returns the number of bem cases</p>
+<p class="G">&nbsp;</p>
+<p class="E"><span class="D">.Bem.</span>StandingLid</p>
+<p class="F"><span class="D">.Bem.StandingLid.</span>Load(idMesh, epsilon, gap)</p>
+<p class="G"> Loads the standing waves damping lid from a loaded mesh idMesh, with a damping coefficient epsilon, and a gap between devices(for AQWA, unused for the rest)</p>
+<p class="G">&nbsp;</p>
+<p class="F"><span class="D">.Bem.StandingLid.</span>epsilon</p>
+<p class="I"><span class="D">.Bem.StandingLid.epsilon.</span>Set(epsilon)</p>
+<p class="J"> Sets the standing waves damping lid damping coefficient epsilon</p>
+<p class="J">&nbsp;</p>
+<p class="E"><span class="D">.Bem.</span>MooringStiffness</p>
+<p class="F"><span class="D">.Bem.MooringStiffness.</span>Set(data)</p>
+<p class="G"> Sets with data the generalised mooring stiffness matrix of dimensions dim</p>
+<p class="G">&nbsp;</p>
+<p class="E"><span class="D">.Bem.</span>MooringStiffnessBody</p>
+<p class="F"><span class="D">.Bem.MooringStiffnessBody.</span>Set(ib, data)</p>
+<p class="G"> Sets with data the mooring stiffness matrix of dimensions dim, for body ib</p>
+<p class="G">&nbsp;</p>
+<p class="E"><span class="D">.Bem.</span>LinearDamping</p>
+<p class="F"><span class="D">.Bem.LinearDamping.</span>Set(data)</p>
+<p class="G"> Sets with data the generalised linear damping matrix of dimensions dim</p>
+<p class="G">&nbsp;</p>
+<p class="E"><span class="D">.Bem.</span>LinearDampingBody</p>
+<p class="F"><span class="D">.Bem.LinearDampingBody.</span>Set(ib, data)</p>
+<p class="G"> Sets with data the linear damping matrix of dimensions dim, for body ib</p>
 <p class="G">&nbsp;</p>
 <p class="C"><span class="D">.</span>FAST</p>
 <p class="E"><span class="D">.FAST.</span>Load(filename)</p>

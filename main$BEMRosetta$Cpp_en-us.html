@@ -114,14 +114,6 @@ a.l2:active  { color:#BC0024; }
 <p class="H"> <span class="D">bool</span> <span class="E">.Mesh.Inertia.</span>Set(const double *data, const int dim[2])</p>
 <p class="I">Sets the inertia matrix</p>
 <p class="I">&nbsp;</p>
-<p class="G"><span class="F">.Mesh.</span>LinearDamping</p>
-<p class="H"> <span class="D">bool</span> <span class="E">.Mesh.LinearDamping.</span>Set(const double *data, const int dim[2])</p>
-<p class="I">Sets the linear damping matrix</p>
-<p class="I">&nbsp;</p>
-<p class="G"><span class="F">.Mesh.</span>MooringStiffness</p>
-<p class="H"> <span class="D">bool</span> <span class="E">.Mesh.MooringStiffness.</span>Set(const double *data, const int dim[2])</p>
-<p class="I">Sets the mooring stiffness matrix</p>
-<p class="I">&nbsp;</p>
 <p class="G"> <span class="D">bool</span> <span class="E">.Mesh.</span>Reset()</p>
 <p class="J">Reset the position of the mess to the initial condition</p>
 <p class="J">&nbsp;</p>
@@ -180,6 +172,10 @@ a.l2:active  { color:#BC0024; }
 <p class="H"> <span class="D">bool</span> <span class="E">.Mesh.VolumeEnvelope.</span>Get(double *minx, double *maxx, double *miny, double *maxy, double *minz, double *maxz)</p>
 <p class="I">Returns the envelope around the mesh</p>
 <p class="I">&nbsp;</p>
+<p class="G"><span class="F">.Mesh.</span>PanelSize</p>
+<p class="H"> <span class="D">double</span> <span class="E">.Mesh.PanelSize.</span>Get()</p>
+<p class="I">Gets the average length of the panels side</p>
+<p class="I">&nbsp;</p>
 <p class="G"><span class="F">.Mesh.</span>Name</p>
 <p class="H"> <span class="D">bool</span> <span class="E">.Mesh.Name.</span>Set(const char *name)</p>
 <p class="I">Sets the name of the body</p>
@@ -187,6 +183,9 @@ a.l2:active  { color:#BC0024; }
 <p class="H"> <span class="D">const char *</span> <span class="E">.Mesh.Name.</span>Get()</p>
 <p class="I">Returns the name of the body</p>
 <p class="I">&nbsp;</p>
+<p class="G"> <span class="D">int</span> <span class="E">.Mesh.</span>Rectangle(double fromx, double fromy, double fromz, double width, double height, double size)</p>
+<p class="J">Generates an horizontal rectangular mesh from fromx, fromy, fromz, of width and height, and with panel size</p>
+<p class="J">&nbsp;</p>
 <p class="C"><span class="F">.</span>Bem</p>
 <p class="G"> <span class="D">void</span> <span class="E">.Bem.</span>Clear()</p>
 <p class="J">Clear loaded models</p>
@@ -317,6 +316,30 @@ a.l2:active  { color:#BC0024; }
 <p class="G"><span class="F">.Bem.</span>ControlSurface</p>
 <p class="H"> <span class="D">bool</span> <span class="E">.Bem.ControlSurface.</span>Load(int idBody, int idMesh)</p>
 <p class="I">Loads a control surface from a loaded mesh</p>
+<p class="I">&nbsp;</p>
+<p class="G"><span class="F">.Bem.</span>StandingLid</p>
+<p class="H"> <span class="D">bool</span> <span class="E">.Bem.StandingLid.</span>Load(int idMesh, double epsilon, double gap)</p>
+<p class="I">Loads the standing waves damping lid from a loaded mesh idMesh, with a damping coefficient epsilon, and a gap between devices (for AQWA, unused for the rest)</p>
+<p class="I">&nbsp;</p>
+<p class="H"><span class="F">.Bem.StandingLid.</span>epsilon</p>
+<p class="K"> <span class="D">bool</span> <span class="E">.Bem.StandingLid.epsilon.</span>Set(double epsilon)</p>
+<p class="L">Sets the standing waves damping lid damping coefficient epsilon</p>
+<p class="L">&nbsp;</p>
+<p class="G"><span class="F">.Bem.</span>MooringStiffness</p>
+<p class="H"> <span class="D">bool</span> <span class="E">.Bem.MooringStiffness.</span>Set(const double *data, const int dim[2])</p>
+<p class="I">Sets with data the generalised mooring stiffness matrix of dimensions dim</p>
+<p class="I">&nbsp;</p>
+<p class="G"><span class="F">.Bem.</span>MooringStiffnessBody</p>
+<p class="H"> <span class="D">bool</span> <span class="E">.Bem.MooringStiffnessBody.</span>Set(int ib, const double *data, const int dim[2])</p>
+<p class="I">Sets with data the mooring stiffness matrix of dimensions dim, for body ib</p>
+<p class="I">&nbsp;</p>
+<p class="G"><span class="F">.Bem.</span>LinearDamping</p>
+<p class="H"> <span class="D">bool</span> <span class="E">.Bem.LinearDamping.</span>Set(const double *data, const int dim[2])</p>
+<p class="I">Sets with data the generalised linear damping matrix of dimensions dim</p>
+<p class="I">&nbsp;</p>
+<p class="G"><span class="F">.Bem.</span>LinearDampingBody</p>
+<p class="H"> <span class="D">bool</span> <span class="E">.Bem.LinearDampingBody.</span>Set(int ib, const double *data, const int dim[2])</p>
+<p class="I">Sets with data the linear damping matrix of dimensions dim, for body ib</p>
 <p class="I">&nbsp;</p>
 <p class="C"><span class="F">.</span>FAST</p>
 <p class="G"> <span class="D">bool</span> <span class="E">.FAST.</span>Load(const char *filename)</p>
